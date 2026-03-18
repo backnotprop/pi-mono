@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Pi — Chat with GitHub Repos",
+  "version": "0.1.0",
+  "description": "Chat with any GitHub repository using the pi coding agent. Clones repos into a local sandbox and uses AI to answer questions about the codebase.",
+  "permissions": [
+    "sidePanel",
+    "activeTab",
+    "nativeMessaging",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://github.com/*"
+  ],
+  "action": {
+    "default_title": "Open Pi Chat"
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["src/content/content-script.js"],
+      "css": ["src/content/content-script.css"]
+    }
+  ],
+  "side_panel": {
+    "default_path": "src/sidepanel/sidepanel.html"
+  },
+  "externally_connectable": {
+    "ids": ["*"]
+  }
+}

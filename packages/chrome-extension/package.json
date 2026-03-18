@@ -1,0 +1,18 @@
+{
+  "name": "@mariozechner/pi-chrome-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension for chatting with GitHub repos using the pi coding agent",
+  "type": "module",
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build",
+    "build:host": "tsc -p native-host/tsconfig.json",
+    "build:all": "npm run build && npm run build:host"
+  },
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^2.0.0-beta.30",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.0"
+  }
+}

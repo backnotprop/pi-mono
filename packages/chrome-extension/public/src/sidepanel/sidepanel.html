@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pi — GitHub Chat</title>
+  <!-- CSS is imported by sidepanel.ts and emitted by Vite alongside it -->
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header id="header">
+      <div class="header-left">
+        <span class="logo">&pi;</span>
+        <span id="repo-name" class="repo-name">No repo detected</span>
+      </div>
+      <div class="header-right">
+        <button id="btn-connect" class="btn btn-primary btn-sm" disabled>Connect</button>
+        <button id="btn-disconnect" class="btn btn-ghost btn-sm" style="display:none">Disconnect</button>
+      </div>
+    </header>
+
+    <!-- Status bar -->
+    <div id="status-bar" class="status-bar">
+      <span id="status-dot" class="status-dot idle"></span>
+      <span id="status-text">Waiting for GitHub repo...</span>
+    </div>
+
+    <!-- Messages -->
+    <div id="messages" class="messages"></div>
+
+    <!-- Input -->
+    <div id="input-area" class="input-area">
+      <textarea
+        id="prompt-input"
+        placeholder="Ask about this codebase..."
+        rows="2"
+        disabled
+      ></textarea>
+      <div class="input-actions">
+        <button id="btn-send" class="btn btn-primary" disabled>Send</button>
+        <button id="btn-abort" class="btn btn-ghost" style="display:none">Stop</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
